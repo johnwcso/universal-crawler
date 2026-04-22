@@ -3,30 +3,18 @@
     "type": "function",
     "function": {
       "name": "crawl_website",
-      "description": "An autonomous web crawler that deeply scans a website to extract its raw text. Use this when you need comprehensive information from a specific domain (like documentation, company info, or research). Returns the file path where the extracted JSONL data is saved.",
+      "description": "An autonomous, stealthy web crawler that deeply scans a website to extract its raw text. Bypasses standard bot protection and auto-scrolls to load dynamic content.",
       "parameters": {
         "type": "object",
         "properties": {
-          "target_name": {
-            "type": "string",
-            "description": "A descriptive name for the target (e.g., 'Stripe Docs' or 'Yale Admissions')."
-          },
-          "seed_urls": {
-            "type": "array",
-            "items": {"type": "string"},
-            "description": "The starting URLs for the crawler."
-          },
-          "allow_regex": {
-            "type": "string",
-            "description": "Regex pattern that links MUST match to be followed. Usually the domain name (e.g., 'stripe\\\\.com/docs')."
-          },
-          "deny_regex": {
-            "type": "string",
-            "description": "Regex pattern to avoid junk pages (e.g., 'login|signup|cart|pdf'). Leave empty string if unsure."
-          },
-          "max_pages": {
-            "type": "integer",
-            "description": "Maximum number of pages to crawl (recommend 10-30 for quick agent tasks)."
+          "target_name": { "type": "string" },
+          "seed_urls": { "type": "array", "items": {"type": "string"} },
+          "allow_regex": { "type": "string" },
+          "deny_regex": { "type": "string" },
+          "max_pages": { "type": "integer" },
+          "scrolls": { 
+            "type": "integer", 
+            "description": "Number of times to scroll down to load dynamic/infinite-scroll content (default: 3). Increase for long lists like rankings." 
           }
         },
         "required": ["target_name", "seed_urls", "allow_regex", "max_pages"]
