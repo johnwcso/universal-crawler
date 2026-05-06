@@ -3,21 +3,37 @@
     "type": "function",
     "function": {
       "name": "crawl_website",
-      "description": "An autonomous, stealthy web crawler that deeply scans a website to extract its raw text. Bypasses standard bot protection and auto-scrolls to load dynamic content.",
+      "description": "Deep-crawl a website with BFS, rate limiting, retry, and readability extraction. Returns clean text in JSONL format.",
       "parameters": {
         "type": "object",
         "properties": {
-          "target_name": { "type": "string" },
-          "seed_urls": { "type": "array", "items": {"type": "string"} },
-          "allow_regex": { "type": "string" },
-          "deny_regex": { "type": "string" },
-          "max_pages": { "type": "integer" },
-          "scrolls": { 
-            "type": "integer", 
-            "description": "Number of times to scroll down to load dynamic/infinite-scroll content (default: 3). Increase for long lists like rankings." 
-          }
+          "target_name": { "type": "string", "description": "Human-readable name for this crawl target" },
+          "seed_urls": { "type": "array", "items": {"type": "string"}, "description": "Starting URLs" },
+          "allow_regex": { "type": "string", "description": "Only crawl URLs matching this regex" },
+          "deny_regex": { "type": "string", "description": "Exclude URLs matching this regex" },
+          "max_pages": { "type": "integer", "description": "Maximum pages to crawl (default: 20)" },
+          "max_depth": { "type": "integer", "description": "Maximum BFS depth (default: 3)" },
+          "scrolls": { "type": "integer", "description": "Auto-scrolls per page for infinite scroll (default: 3)" },
+          "concurrency": { "type": "integer", "description": "Concurrent page fetches (default: 3)" },
+          "delay": { "type": "number", "description": "Seconds between requests (default: 1.0)" }
         },
-        "required": ["target_name", "seed_urls", "allow_regex", "max_pages"]
+        "required": ["target_name", "seed_urls"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "scrape_rankings",
+      "description": "Scrape university rankings from QS, THE, or US News. Returns JSON and CSV.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "source": { "type": "string", "enum": ["qs", "the", "usnews", "all"], "description": "Ranking source" },
+          "year": { "type": "string", "description": "Ranking year (e.g. 2025, 2026)" },
+          "max_pages": { "type": "integer", "description": "Max pages per source (0 = all)" }
+        },
+        "required": ["source"]
       }
     }
   }
